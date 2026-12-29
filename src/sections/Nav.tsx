@@ -1,52 +1,35 @@
-import { useEffect, useRef } from "react";
-import { site, nav } from "../content";
+import { useEffect, useState } from "react";
+import { nav, site } from "../content";
 
-export default function Nav({ onContact }: { onContact: () => void }) {
-  const ref = useRef<HTMLElement>(null);
+export default function Nav() {
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    let lastY = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      const el = ref.current;
-      if (!el) return;
-      if (y > 480 && y > lastY) el.classList.add("nav-hidden");
-      else el.classList.remove("nav-hidden");
-      lastY = y;
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header ref={ref} className="navy-nav">
-      <nav className="mx-auto flex h-14 max-w-[1120px] items-center justify-between px-6">
-        {/* logo: blue leaf ornament + name */}
-        <a href="#top" className="flex min-h-[44px] items-center gap-2.5">
-          <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M20 4C11 4 4.5 9.5 4.5 18.5 13.5 18.5 20 12 20 4z" fill="#7ea0e8" />
-            <path d="M4.5 18.5C8 12.5 12 8.5 17 6.5" stroke="#0b1b33" strokeWidth="1.4" strokeLinecap="round" />
-          </svg>
-          <span className="text-sm font-semibold tracking-tight text-white">{site.name}</span>
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        scrolled ? "border-b border-rule bg-night/78 backdrop-blur-md" : "border-b border-transparent"
+      }`}
+    >
+      <nav aria-label="主导航" className="shell flex h-14 items-center justify-between gap-4">
+        <a href="#top" className="font-serif text-[1.0625rem] font-medium tracking-wide text-ivory">
+          {site.name}
         </a>
-
-        <div className="hidden items-center gap-7 sm:flex">
-          {nav.map((n) =>
-            n.modal ? (
-              <button key={n.href} onClick={onContact} className="navy-link">
-                {n.label}
-              </button>
-            ) : (
-              <a key={n.href} href={n.href} className="navy-link">
-                {n.label}
+        <ul className="flex items-center gap-4 text-sm text-ash sm:gap-7">
+          {nav.map((item) => (
+            <li key={item.href}>
+              <a href={item.href} className="inline-flex min-h-11 items-center transition-colors hover:text-ivory">
+                {item.label}
               </a>
-            )
-          )}
-        </div>
-
-        <button onClick={onContact} className="navy-link sm:hidden">
-          联系
-        </button>
+            </li>
+          ))}
+        </ul>
       </nav>
     </header>
   );

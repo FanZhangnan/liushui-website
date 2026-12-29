@@ -1,41 +1,63 @@
 import { works } from "../content";
+import type { WorkItem } from "../content";
+
+function Row({ item, index }: { item: WorkItem; index: number }) {
+  const body = (
+    <>
+      <span className="font-(family-name:--font-latin) text-xl text-ash-dim md:pt-1 md:text-2xl">{item.year}</span>
+      <div>
+        <h3 className="text-2xl leading-snug transition-colors duration-200 group-hover:text-gold md:text-[1.75rem]">
+          {item.title}
+        </h3>
+        <p className="mt-2 max-w-[34rem] text-ash">{item.summary}</p>
+      </div>
+      <dl className="grid content-start gap-1 text-sm md:text-right">
+        <dt className="sr-only">结果</dt>
+        <dd className="text-ivory/90">{item.outcome}</dd>
+        <dt className="sr-only">角色</dt>
+        <dd className="text-ash-dim">{item.role}</dd>
+      </dl>
+      {item.href && (
+        <span
+          aria-hidden="true"
+          className="hidden self-center text-ash-dim transition-[transform,color] duration-200 group-hover:translate-x-1 group-hover:text-gold md:block"
+        >
+          →
+        </span>
+      )}
+    </>
+  );
+  const grid = "grid gap-3 py-8 md:grid-cols-[5.5rem_1fr_15rem_1.5rem] md:gap-8 md:py-10";
+
+  return (
+    <li className="reveal border-b border-rule" style={{ ["--delay" as string]: `${index * 70}ms` }}>
+      {item.href ? (
+        <a href={item.href} target="_blank" rel="noreferrer" className={`group ${grid}`}>
+          {body}
+          <span className="sr-only">（在新窗口打开）</span>
+        </a>
+      ) : (
+        <div className={`group ${grid}`}>{body}</div>
+      )}
+    </li>
+  );
+}
 
 export default function Work() {
   return (
-    <section id="work" className="py-24 md:py-32">
-      <div className="mx-auto max-w-[1120px] px-6">
-        <div className="grid items-end gap-10 lg:grid-cols-[1fr_320px]">
-          <div>
-            <p className="kicker text-[var(--action)]" data-reveal>{works.kicker}</p>
-            <h2 className="display-lg mt-4" data-reveal data-delay="0.06">{works.title}</h2>
-          </div>
-          {/* her photo beside the section */}
-          <figure className="hero-photo-frame hidden lg:block" data-reveal data-delay="0.1">
-            <img src={works.photo} alt="六水个人形象照" />
-            <figcaption className="mt-3 text-xs tracking-wide text-[var(--text-secondary)]">{works.photoCaption}</figcaption>
-          </figure>
+    <section id="work" aria-labelledby="work-title" className="relative border-t border-rule py-20 md:py-28">
+      <div className="shell">
+        <div className="reveal max-w-[36rem]">
+          <h2 id="work-title" className="text-(length:--text-title) leading-tight">
+            {works.title}
+          </h2>
+          <p className="mt-4 text-ash">{works.lead}</p>
         </div>
-      </div>
-
-      <div className="work-rail mt-12" data-reveal data-delay="0.1">
-        {works.items.map((w) => (
-          <article key={w.title} className="work-card">
-            <div className="overflow-hidden">
-              <img src={w.img} alt={w.title} loading="lazy" />
-            </div>
-            <div className="flex items-start justify-between gap-4 p-7">
-              <div>
-                <p className="text-xs font-semibold tracking-[0.12em] text-[var(--text-secondary)]">{w.category}</p>
-                <h3 className="title-card mt-2">{w.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[var(--text-secondary)]">{w.desc}</p>
-              </div>
-              <svg className="mt-1 h-5 w-5 shrink-0 text-[var(--text-secondary)]" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M7 17L17 7" /><path d="M8 7h9v9" />
-              </svg>
-            </div>
-          </article>
-        ))}
+        <ol className="mt-10 border-t border-rule md:mt-14">
+          {works.items.map((item, i) => (
+            <Row key={item.title} item={item} index={i} />
+          ))}
+        </ol>
       </div>
     </section>
   );

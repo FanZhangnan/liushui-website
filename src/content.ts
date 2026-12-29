@@ -1,90 +1,164 @@
 // ============================================================
-// 网站全部文案集中在这里 —— 直接替换即可
+// 整站内容都在这一个文件里。改这里，网站就变成你的。
+// 现在填的是一位虚构人物「陆知行」的演示内容，请全部换掉。
+// 标了「可选」的字段不想要就删掉，对应的区块会自动消失。
 // ============================================================
 
+export interface WorkItem {
+  year: string;
+  title: string;
+  /** 一句话说清它是什么 */
+  summary: string;
+  /** 结果，尽量带数字 */
+  outcome: string;
+  role: string;
+  /** 可选：项目链接 */
+  href?: string;
+}
+
+export interface Proposition {
+  /** 编号，仿《逻辑哲学论》的写法：1、1.1、2 … */
+  no: string;
+  text: string;
+}
+
+export interface ContactLink {
+  label: string;
+  /** 显示出来的账号或地址 */
+  value: string;
+  href?: string;
+  /** 可选：二维码图片路径（放在 public/ 下），填了会出现「扫码」按钮 */
+  qr?: string;
+}
+
 export const site = {
-  name: "六水六水",
-  role: "AI 营销实战派",
-  xhsId: "94153102792",
-  douyinId: "43948457966",
-  wechatId: "M18391980882",
+  name: "陆知行",
+  /** 用在浏览器标题、页脚和结构化数据里 */
+  nameLatin: "Lu Zhixing",
+  role: "独立开发者，也写点东西",
+  /** 部署后的正式网址，用于分享卡片和搜索引擎 */
+  url: "https://example.com",
+  /** 搜索结果和分享卡片里的那句介绍，建议 60 到 80 个字 */
+  description:
+    "陆知行的个人网站。这里收着他做过的东西、信的道理，和此刻正在忙的事。",
+  /** 可选：分享卡片图片，1200×630，放在 public/ 下 */
+  ogImage: "/og.png",
 };
 
 export const nav = [
-  { label: "首页", href: "#top" },
-  { label: "关于", href: "#about" },
-  { label: "实践", href: "#work" },
-  { label: "联系", href: "#contact", modal: true },
+  { label: "此刻", href: "#now" },
+  { label: "作品", href: "#work" },
+  { label: "信念", href: "#principles" },
+  { label: "联系", href: "#contact" },
 ];
 
 export const hero = {
-  tagline: "帮 AI 创业者，解决自媒体营销问题。",
-  tags: ["04 女大学生", "每天在直播间分享项目和验证过的方法", "怎么起号", "怎么表达", "怎么把 AI 变成你的营销杠杆"],
-  aboutLink: "了解我",
-  liveCta: "直播间聊聊",
-  liveNote: "每天晚上 8 点开播，直播间见",
-  stats: [
-    { value: "100", suffix: "场", label: "暑假直播挑战" },
-    { value: "20", suffix: ":00", label: "每晚固定开播" },
-    { value: "AI", suffix: "+", label: "营销实战方向" },
+  kicker: "想，都是问题 · 做，才有答案",
+  /** 首屏大标题。用 \n 手动断行。字号会按最长的一行自动缩放，一行别超过 10 个字 */
+  headline: "我把想不通的事\n做成作品",
+  intro:
+    "我是陆知行，独立开发者，也写点东西。这里收着我做过的东西、信的道理，和此刻正在忙的事。",
+  primary: { label: "看作品", href: "#work" },
+  secondary: { label: "写信给我", href: "#contact" },
+};
+
+/** 「此刻」：最近在忙什么。灵感来自 nownownow.com，记得常更新 */
+export const now = {
+  title: "此刻",
+  updated: "2026 年 12 月更新",
+  items: [
+    "在做一个给独立书店用的库存工具，已经有三家店在试用。",
+    "每周写一篇长文，写的都是做东西时踩过的坑。",
+    "在重读《匠人》，读到第三章。",
+  ],
+};
+
+export const works: { title: string; lead: string; items: WorkItem[] } = {
+  title: "作品",
+  lead: "简历写不出一个人，作品可以。下面四件，是我最愿意拿出来的。",
+  items: [
+    {
+      year: "2026",
+      title: "拾页",
+      summary: "给独立书店用的库存工具，手机扫码就能盘点。",
+      outcome: "三家书店在用，盘点从两天缩到半天",
+      role: "设计与开发",
+      href: "https://example.com/shiye",
+    },
+    {
+      year: "2025",
+      title: "慢信",
+      summary: "一个延迟送达的邮件服务，写给一年后的自己。",
+      outcome: "上线一年，寄出 4,200 封信",
+      role: "独立开发",
+      href: "https://example.com/manxin",
+    },
+    {
+      year: "2024",
+      title: "《把事做完》",
+      summary: "写给总在开头的人的一本小册子，十二篇短文。",
+      outcome: "免费发布，被下载 9,000 多次",
+      role: "写作与排版",
+      href: "https://example.com/finish",
+    },
+    {
+      year: "2023",
+      title: "两百行博客",
+      summary: "一个只有两百行代码的静态博客生成器，开源。",
+      outcome: "GitHub 上有 1,300 颗星",
+      role: "开源作者",
+      href: "https://example.com/blog200",
+    },
+  ],
+};
+
+/** 「信念」：把你相信的事写成带编号的命题，越短越好 */
+export const principles: { title: string; lead: string; items: Proposition[] } = {
+  title: "信念",
+  lead: "做事时反复用到的几句话。编号的写法借自维特根斯坦，大的在前，小的是它的注脚。",
+  items: [
+    { no: "1", text: "想，都是问题。" },
+    { no: "1.1", text: "做，才有答案。" },
+    { no: "1.2", text: "答案不一定对，但它能被检验。" },
+    { no: "2", text: "一个人，是他反复做的事。" },
+    { no: "2.1", text: "所以先别急着介绍自己，先把东西做出来。" },
+    { no: "3", text: "工具会过时，判断不会。" },
+    { no: "3.1", text: "判断是在一次次做错里长出来的。" },
+    { no: "4", text: "留得下来的东西，才算数。" },
   ],
 };
 
 export const about = {
-  kicker: "关于我",
-  title: "我为何大学期间便投身自媒体创业？",
-  bio: [
-    "自媒体，是普通人能把握住的最大成长杠杆。而 AI 与自媒体叠加，两个杠杆提供了更强的破局捷径，让内容赛道拥有了前所未有的想象空间。",
-    "所以今年暑假我要：完成 100 场直播。摒弃噱头，只做干货输出，把亲身总结的经验与方法论，一场场拆解透彻。",
-    "为 AI 创业者赋能。",
+  title: "关于",
+  paragraphs: [
+    "我在杭州，做了八年软件。前五年在公司里写后端，后三年自己接活、做自己的小产品。",
+    "我喜欢小而完整的东西：一个人能想明白，一个季度能做完，用的人说得出它好在哪儿。",
+    "不写代码的时候，我在跑步，或者在旧书店里找不到路。",
   ],
-  tiles: {
-    focus: { label: "我在做的事", lines: ["AI 创业营销 · 自媒体起号", "直播实战 · 内容策划"] },
-    location: { label: "常驻", value: "小红书 · 每晚 20:00" },
-    status: { label: "目前状态", value: "直播挑战进行中", dot: true },
-    tool: { label: "擅长", value: "内容策划 / 账号诊断 / AI 工具落地" },
-  },
-};
-
-export const philosophy = {
-  line1: "想，都是问题；",
-  line2: "做，才有答案。",
-  cite1: "我直播一场场站起来的起点，",
-  cite2: "也想送给每一个在路上的人。",
-};
-
-export const works = {
-  kicker: "实战方向",
-  title: "我能帮你解决的事。",
-  photo: "/images/work-profile.jpg",
-  photoCaption: "六水的直播间日常 · 每晚 20:00",
-  items: [
-    { img: "/images/work-1.png", title: "账号从 0 到 1", category: "自媒体起号", desc: "定位、人设、第一批内容怎么发，陪你把账号从白纸做到有血有肉。" },
-    { img: "/images/work-2.png", title: "AI 营销落地", category: "AI 工具实战", desc: "不让 AI 停在玩具阶段——把它装进选题、文案、私域的每一天里。" },
-    { img: "/images/work-3.png", title: "内容系统搭建", category: "内容策划", desc: "从想到什么发什么，到一套能持续产出的内容系统。" },
-    { img: "/images/work-4.png", title: "直播间方法论", category: "直播实战", desc: "100 场直播里验证过的：开场、留人、转化，全是真实数据换来的。" },
-    { img: "/images/work-5.png", title: "创业者表达力", category: "个人 IP", desc: "你做的产品很好，下一步是让更多人听懂它为什么好。" },
+  facts: [
+    { label: "常驻", value: "杭州" },
+    { label: "方向", value: "小型产品 · 工具 · 写作" },
+    { label: "常用", value: "TypeScript · Python · SQLite" },
+    { label: "合作", value: "接受短期项目，一次只接一个" },
   ],
+  /** 可选：照片路径（放在 public/ 下）。不填就只显示文字 */
+  portrait: undefined as string | undefined,
+  portraitAlt: "陆知行的照片",
 };
 
-export const contact = {
-  kicker: "找到我",
-  title: "每晚 8 点，直播间见。",
-  sub: "在小红书搜索「六水六水」，或搜小红书号，关注我并进入直播间。有营销问题，欢迎随时来聊。",
-  cta: "复制小红书号",
-  idLabel: "小红书号",
-  channels: [
-    { label: "小红书", img: "/images/qr-xhs.jpg", hint: "扫码关注 · 每晚 20:00 直播" },
-    { label: "抖音", img: "/images/qr-douyin.jpg", hint: "扫码关注 · 同步开播" },
-    { label: "微信", img: "/images/qr-wechat.jpg", hint: "扫码添加 · 备注来意" },
+export const contact: { title: string; lead: string; email: string; links: ContactLink[] } = {
+  title: "有事想聊，写信最快。",
+  lead: "合作、提问，或者只是想说一句你也喜欢旧书店，都可以。我一般三天内回。",
+  email: "hello@example.com",
+  links: [
+    { label: "GitHub", value: "@luzhixing", href: "https://github.com/" },
+    { label: "X", value: "@luzhixing", href: "https://x.com/" },
+    { label: "小红书", value: "陆知行" },
+    // 想放微信二维码，就把图片放到 public/ 下，再写成：
+    // { label: "微信", value: "扫码加我", qr: "/qr-wechat.jpg" },
   ],
-};
-
-export const modal = {
-  title: "添加我的微信",
-  hint: "微信扫一扫，备注来意",
 };
 
 export const footer = {
-  copy: "© 2026 六水六水 · 想都是问题，做才有答案。",
+  note: "想，都是问题。做，才有答案。",
 };

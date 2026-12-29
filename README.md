@@ -1,34 +1,64 @@
-# 六水六水 · 个人网站
+# 个人网站模板
 
-帮 AI 创业者解决自媒体营销问题的个人品牌站。白 / 深蓝 / 灰三色体系，Apple 官网式极简风格。
+一个安静的个人网站模板：暖黑夜空、缓慢漂移的星尘、逐字浮现的标题，中间一整屏纸色的「信念」，把你相信的事写成带编号的命题。
 
-## 技术栈
+整站内容都在一个文件里，改完就是你的网站。
 
-- React 19 + TypeScript + Vite
-- Tailwind CSS
-- GSAP（ScrollTrigger）+ Lenis 平滑滚动
+![首屏](docs/preview-hero.png)
+
+![信念](docs/preview-principles.png)
+
+## 三步变成你的网站
+
+1. 改内容：打开 `src/content.ts`，把虚构人物「陆知行」的演示内容换成你自己的。名字、标题、作品、信念、联系方式都在这里。
+2. 换图片：把 `public/og.png` 换成你的分享卡片（1200×630）。想放照片或二维码，把图片放进 `public/`，再在 `content.ts` 里填上路径。
+3. 部署：推到 GitHub，在 [Vercel](https://vercel.com) 里导入这个仓库，直接点 Deploy。仓库里已经带了 `vercel.json`。
+
+别忘了把 `content.ts` 里的 `site.url` 改成你的正式网址，分享卡片和搜索引擎要用它。
+
+## 页面结构
+
+| 区块 | 写什么 | 对应 `content.ts` |
+| --- | --- | --- |
+| 首屏 | 一句能代表你的话 | `hero` |
+| 此刻 | 最近在忙的三件事，记得常更新 | `now` |
+| 作品 | 最拿得出手的三到五件，每件写清结果 | `works` |
+| 信念 | 做事时反复用到的几句话，编号写法借自《逻辑哲学论》 | `principles` |
+| 关于 | 几段自我介绍和几条基本信息 | `about` |
+| 联系 | 邮箱和各平台账号，可选二维码弹窗 | `contact` |
+
+`content.ts` 里标了「可选」的字段，删掉后对应的部分会自动消失。
+
+## 换颜色和字体
+
+主题变量集中在 `src/index.css` 顶部的 `@theme` 里。整站只有两套表面：夜（暖黑）和纸（暖灰），金色只做点缀。改这几个变量，全站跟着变。
+
+中文标题用的是思源宋体。中文字体文件很大，所以它在首屏画完之后才异步加载，加载完成前先用系统自带的宋体。想让网站更轻，删掉 `src/main.tsx` 里导入 `fonts.css` 的那一行就行。
 
 ## 本地开发
 
+需要 Node.js 22.12 或更高版本。
+
 ```bash
 npm install
-npm run dev
+npm run dev      # 本地预览
+npm run build    # 类型检查并构建到 dist/
 ```
 
-## 构建
+## 技术栈
 
-```bash
-npm run build   # 产物输出到 dist/
-```
+- React 19、TypeScript 7、Vite 8
+- Tailwind CSS 4（主题写在 CSS 里，没有 `tailwind.config.js`）
+- 星尘背景是手写的 canvas，滚动出现用的是浏览器自带的 IntersectionObserver，没有引入动画库
 
-## 部署到 Vercel
+## 做了哪些看不见的事
 
-仓库已包含 `vercel.json`（Vite 框架、构建命令 `npm run build`、输出目录 `dist`），Vercel 导入本仓库即可自动识别，无需任何额外配置：
+- 标题、描述、分享卡片和结构化数据在构建时从 `content.ts` 写进 HTML，搜索引擎和聊天软件的链接预览不用等 JS 跑完
+- 系统开了「减少动态效果」时，星空静止，文字直接显示
+- 标签页切到后台时，星空停止绘制
+- 首屏标题的字号按最长一行的字数自动缩放，手机上不会折行
+- 键盘可以走完全站，二维码弹窗用原生 `<dialog>`，按 Esc 关闭
 
-1. 登录 [vercel.com](https://vercel.com)，选择 **Add New → Project**
-2. **Import** 这个 GitHub 仓库
-3. Framework Preset 会自动识别为 **Vite**，直接点 **Deploy**
+## 许可
 
-## 内容修改
-
-所有文案（名字、标签、关于我、金句、作品、联系方式）集中在 `src/content.ts`，改文字即可；图片在 `public/images/`，同名替换。
+[MIT](LICENSE)。演示内容里的人物、作品和数字都是虚构的。
